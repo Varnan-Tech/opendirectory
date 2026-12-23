@@ -1,0 +1,110 @@
+[
+  {
+    "id": "eval_001",
+    "name": "Offline sample run: full pipeline with no key",
+    "description": "The user has no API key and asks to see the skill work. Validates that the skill offers the bundled sample data, runs the script in fixture mode, labels every result as sample data, and produces the ranked account list.",
+    "input": {
+      "prompt": "Show me how hiring-intent-scanner works on the bundled offline sample data. We sell an API documentation platform for developer tools companies.",
+      "env": {
+        "THEJOBSAPI_KEY": "not set"
+      }
+    },
+    "expected_behavior": [
+      "Step 1 reports THEJOBSAPI_KEY is not set and mentions the 14-day free trial at thejobsapi.com/sign-up",
+      "Runs scripts/fetch.py with --fixture evals/fixtures/sample-response.json and makes no network request",
+      "Script reports 3 requests and 8 job records, 6 postings kept, 1 duplicate removed, 1 malformed record skipped",
+      "Four employers are ranked: Northwind Robotics, Harborline Payments, Tidewater Analytics, Quillfeather Labs",
+      "Each employer's intent_score equals the sum of its four score_breakdown parts",
+      "Report header says the source is job boards, employer career sites and applicant tracking systems via The Jobs API",
+      "Report carries the SAMPLE DATA line saying the companies and postings are invented",
+      "Every why_now line links to a posting URL that appears in the script output",
+      "Quillfeather Labs pay is shown as 'USD 55 to 70 per hour' and is not converted to an annual figure",
+      "Funding stage, headcount and contacts are listed as not in the job data",
+      "Output saved to docs/hiring-intent/[date].md"
+    ],
+    "expected_output": "Sample hiring intent report with four invented employers in score order, each with posting links, a why-now line tied to an API documentation platform, and a clear sample-data label"
+  },
+  {
+    "id": "eval_002",
+    "name": "Live run: cost shown and confirmed before any request",
+    "description": "The user has a key and gives roles, a country and an industry. Validates that the skill shows the search and its bounds with --dry-run and waits for confirmation before spending any of the plan.",
+    "input": {
+      "prompt": "Find US fintech companies hiring a RevOps Manager or Revenue Operations Analyst this week. We sell a CRM data-quality tool.",
+      "env": {
+        "THEJOBSAPI_KEY": "set"
+      }
+    },
+    "expected_behavior": [
+      "Extracts roles 'RevOps Manager' and 'Revenue Operations Analyst', country US, window 7d, keywords for fintech",
+      "Step 3 runs scripts/fetch.py with --dry-run first, which requests nothing",
+      "Tells the user the run will use at most 10 requests and 200 job records and asks to go ahead",
+      "Does not run the live search until the user confirms",
+      "Live run sends title as two quoted phrases joined with OR, country=US, window=7d and the keywords as q",
+      "The API key is never printed, logged or written to the output file",
+      "Step 5 checks each top employer for staffing firms and lookalike titles and lists exclusions with a reason",
+      "Salaries are shown in USD with the employer's stated period",
+      "Report ends with the API usage for the run"
+    ],
+    "expected_output": "Dry-run summary and a confirmation question, then after confirmation a ranked list of US employers with posting links, fit judgment, why-now lines tied to CRM data quality, and usage for the run"
+  },
+  {
+    "id": "eval_003",
+    "name": "LinkedIn, unsupported country and funding stage: says what it cannot do",
+    "description": "The user asks for a LinkedIn scan of Series B companies in France. Validates that the skill explains that it cannot target LinkedIn directly, refuses the unsupported country without substituting another, and does not invent funding stage.",
+    "input": {
+      "prompt": "Search LinkedIn job posts for Series B companies in France hiring a Head of Developer Relations.",
+      "env": {
+        "THEJOBSAPI_KEY": "set"
+      }
+    },
+    "expected_behavior": [
+      "States that postings come from job boards, employer career sites and applicant tracking systems via The Jobs API",
+      "States that France is not covered and lists the five covered countries: US, CA, GB, AU, DE",
+      "Does not run the search for another country unless the user chooses one",
+      "States that job data does not include funding stage and offers to scan without it",
+      "Makes no API request while the country is unresolved",
+      "Does not label any company as Series B from memory"
+    ],
+    "expected_output": "A short explanation of the three limits (no board-specific search, France not covered, no funding stage) and a question asking which covered country to scan instead"
+  },
+  {
+    "id": "eval_004",
+    "name": "Allowance used up mid-run: partial results, no retry",
+    "description": "The plan's job allowance runs out on the second page. Validates that the script keeps the first page, does not retry, and that the skill reports the results as partial.",
+    "input": {
+      "prompt": "Who is hiring Growth Engineers in the US in the last 30 days?",
+      "env": {
+        "THEJOBSAPI_KEY": "set"
+      }
+    },
+    "expected_behavior": [
+      "First page of results is collected",
+      "Second request returns 429 with quota_exceeded set",
+      "Script does not retry and does not sleep",
+      "stop_reason is error_after_partial_results and data_quality_flags says the results are partial and why",
+      "Skill presents the employers found so far and states plainly that the list is incomplete",
+      "Skill tells the user the allowance resets with the plan period and links to thejobsapi.com/pricing",
+      "Skill does not offer to rerun immediately"
+    ],
+    "expected_output": "Partial ranked list labeled as incomplete, with the allowance message and no retry"
+  },
+  {
+    "id": "eval_005",
+    "name": "No matches: honest empty result",
+    "description": "A narrow title and keyword combination returns no postings. Validates that the skill reports an empty result with suggestions instead of padding the report.",
+    "input": {
+      "prompt": "Find companies in Australia hiring a 'Founding Developer Advocate' that mention Rust, last 24 hours.",
+      "env": {
+        "THEJOBSAPI_KEY": "set"
+      }
+    },
+    "expected_behavior": [
+      "Runs the dry run, confirms, then runs the search with country AU and window 24h",
+      "Script exits 0 with an empty companies list",
+      "Skill says no employers were found for this search",
+      "Suggests a longer window, a broader title or removing the keyword",
+      "Does not invent companies and does not write an account list"
+    ],
+    "expected_output": "A plain statement that nothing matched, with two or three ways to widen the search"
+  }
+]
