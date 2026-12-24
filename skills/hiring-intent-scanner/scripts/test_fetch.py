@@ -280,7 +280,14 @@ class ReportTests(unittest.TestCase):
         raw = [job(i, title=f"{role} {i}") for i, role in enumerate(roles * 4)]
         top = companies(raw, roles)[0]
         self.assertEqual(top["intent_score"], 100)
-        self.assertEqual((len(top["postings"]), top["postings_omitted"]), (fetch.MAX_POSTINGS_PER_COMPANY, 6))
+        self.assertEqual(len(top["postings"]), len(raw))
+
+    def test_older_leadership_posting_still_has_evidence(self):
+        roles = ["Head of Growth", "Growth Engineer"]
+        older = job(11, title=roles[0], posted_at="2026-12-10T12:00:00Z")
+        top = companies([job(i) for i in range(1, 11)] + [older], roles)[0]
+        self.assertEqual(top["score_breakdown"]["leadership"], 15)
+        self.assertEqual(top["postings"][-1]["url"], older["url"])
 
     def test_recency(self):
         cases = [("2026-12-20T00:00:00Z", 20), ("2026-12-12T00:00:00Z", 14), ("2026-11-28T00:00:00Z", 8),

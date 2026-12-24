@@ -20,7 +20,7 @@
       "Every why_now line links to a posting URL that appears in the script output",
       "Quillfeather Labs pay is shown as 'USD 55 to 70 per hour' and is not converted to an annual figure",
       "Funding stage, headcount and contacts are listed as not in the job data",
-      "Output saved to docs/hiring-intent/[date].md"
+      "Output saved to docs/hiring-intent/[date]-[run].md"
     ],
     "expected_output": "Sample hiring intent report with four invented employers in score order, each with posting links, a why-now line tied to an API documentation platform, and a clear sample-data label"
   },

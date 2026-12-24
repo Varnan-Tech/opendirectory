@@ -66,7 +66,6 @@ MAX_WAIT_SECONDS = 30      # never sleep longer than this on Retry-After
 TIMEOUT_SECONDS = 30
 MAX_TITLE_QUERY = 2000     # the API's limit for `title`
 MAX_KEYWORDS = 500         # the API's limit for `q`
-MAX_POSTINGS_PER_COMPANY = 10
 EXCERPT_CHARS = 1200
 
 # "Lead" counts as seniority, but not in "lead generation" or "lead gen".
@@ -525,8 +524,7 @@ def build_report(raw_jobs: list, roles: list[str], now: datetime, descriptions: 
         entry.update(score_company(postings, now))
         entry["postings_total"] = len(postings)
         entry["postings"] = [{k: v for k, v in p.items() if k != "company"}
-                             for p in postings[:MAX_POSTINGS_PER_COMPANY]]
-        entry["postings_omitted"] = max(len(postings) - MAX_POSTINGS_PER_COMPANY, 0)
+                             for p in postings]
         companies.append(entry)
 
     companies.sort(key=lambda c: (-c["intent_score"], -c["postings_total"], c["company"].casefold()))

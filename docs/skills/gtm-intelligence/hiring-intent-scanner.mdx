@@ -61,7 +61,7 @@ The skill searches The [Jobs API](https://thejobsapi.com/). Try the daily US sam
 - Has the agent check each top employer by hand: real hiring company or staffing firm, real match or lookalike title, fit with your product
 - Writes a "why now" line and a suggested outreach angle per account, each tied to a posting link
 - Shows the search and its cost before running it, and caps every run
-- Saves output to `docs/hiring-intent/[date].md`
+- Saves output to `docs/hiring-intent/[date]-[run].md`
 
 ## Requirements
 
@@ -157,7 +157,7 @@ python3 scripts/fetch.py "Growth Engineer" --stdout | jq '.companies[0]'
 Script output fields per employer:
 
 - `company`, `intent_score`, `tier`, `score_breakdown`, `roles_matched`, `newest_posting_days`
-- `postings`: up to 10, newest first, each with `title`, `url`, `posted_at`, `first_seen_at`, `locations`, `remote`, `salary`, `source`
+- `postings`: all postings used in the score, newest first, each with `title`, `url`, `posted_at`, `first_seen_at`, `locations`, `remote`, `salary`, `source`
 - top level: `usage` (requests and job records spent), `stop_reason`, `stats`, `data_quality_flags`
 
 The script stops only when the API says there are no more results or when a cap is reached. It waits and retries on rate limits and brief outages, does not retry when the plan's allowance is used up, and keeps what it has collected if a later page fails. The key is sent in the `Authorization` header only and is never printed. Errors and limits are described in [The Jobs API docs](https://thejobsapi.com/docs/errors).
