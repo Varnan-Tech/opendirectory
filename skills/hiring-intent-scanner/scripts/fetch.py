@@ -361,18 +361,20 @@ def format_salary(salary) -> str | None:
     """The employer's stated figure, in its own currency and period. Never converted."""
     if not isinstance(salary, dict):
         return None
-    numbers = []
+    numbers = {}
     for key in ("min", "max"):
         value = salary.get(key)
         if isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0:
-            numbers.append(value)
+            numbers[key] = value
     if not numbers:
         return None
-    low, high = min(numbers), max(numbers)
+    low, high = min(numbers.values()), max(numbers.values())
     amount = f"{low:,.10g}" if low == high else f"{low:,.10g} to {high:,.10g}"
     currency = clean_text(salary.get("currency"), 8)
     period = clean_text(salary.get("period"), 8).lower()
     text = f"{currency} {amount}".strip()
+    if "min" not in numbers:
+        text = f"up to {text}"
     return f"{text} per {period}" if period else text
 
 

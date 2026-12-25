@@ -249,6 +249,7 @@ class ReportTests(unittest.TestCase):
 
     def test_salary_is_not_converted(self):
         cases = [
+            ({"min": 0, "max": 1200, "currency": "USD", "period": "WEEK"}, "up to USD 1,200 per week"),
             ({"min": 55, "max": 70, "currency": "USD", "period": "HOUR"}, "USD 55 to 70 per hour"),
             ({"min": 102960, "max": 120120, "currency": "CAD", "period": "YEAR"}, "CAD 102,960 to 120,120 per year"),
             ({"min": 4200, "max": None, "currency": "EUR", "period": "MONTH"}, "EUR 4,200 per month"),
