@@ -233,6 +233,14 @@
     "path": "skills/hackernews-intel"
   },
   {
+    "name": "hiring-intent-scanner",
+    "description": "Ranks companies hiring for target roles using listings from job boards, employer career sites and applicant tracking systems via The Jobs API.",
+    "tags": [],
+    "author": "codeser",
+    "version": "1.0.0",
+    "path": "skills/hiring-intent-scanner"
+  },
+  {
     "name": "human-tone",
     "description": "Rewrites AI-generated marketing copy to sound naturally human.",
     "tags": [

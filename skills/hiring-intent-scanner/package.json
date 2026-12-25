@@ -1,0 +1,8 @@
+{
+  "name": "hiring-intent-scanner",
+  "version": "1.0.0",
+  "description": "Ranks companies hiring for target roles using listings from job boards, employer career sites and applicant tracking systems via The Jobs API.",
+  "category": "GTM Intelligence",
+  "author": "codeser",
+  "license": "MIT"
+}

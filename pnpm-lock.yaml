@@ -95,6 +95,8 @@ importers:
         specifier: ^9.4.3
         version: 9.6.0
 
+  skills/hiring-intent-scanner: {}
+
   skills/newsletter-digest:
     dependencies:
       jsonwebtoken:
