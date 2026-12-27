@@ -1,0 +1,8 @@
+{
+  "name": "leadsets-decision-makers",
+  "version": "1.0.0",
+  "description": "Turns one company domain into a ranked list of the people most likely to buy what you sell, using Leadsets B2B data.",
+  "category": "Outreach",
+  "author": "Leadsets",
+  "license": "MIT"
+}
