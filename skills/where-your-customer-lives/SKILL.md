@@ -30,9 +30,10 @@ Given a product utility and ICP, trace real ICP pain posts back to their source 
 
 ```bash
 echo "GITHUB_TOKEN: ${GITHUB_TOKEN:-not set -- competitor layer runs at 60 req/hr unauthenticated}"
+echo "APIFY_API_TOKEN: ${APIFY_API_TOKEN:-not set -- optional, only used if Reddit blocks the public JSON endpoint}"
 echo ""
 echo "Data sources this run will use:"
-echo "  Reddit public JSON   (no auth, signal-trace)"
+echo "  Reddit public JSON   (no auth, signal-trace; Apify fallback if blocked and APIFY_API_TOKEN is set)"
 echo "  Reddit about.json    (no auth, subreddit metadata)"
 echo "  HN Algolia API       (no auth, signal-trace)"
 echo "  DuckDuckGo HTML      (no auth, channel discovery)"

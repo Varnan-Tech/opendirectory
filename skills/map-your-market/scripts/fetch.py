@@ -166,6 +166,76 @@ def compute_pain_score(source: str, score_val: int, comments: int, created_at: s
     return round(base * recency, 1)
 
 
+APIFY_API_TOKEN = os.environ.get("APIFY_API_TOKEN", "")
+REDDIT_ACTOR = "khadinakbar~reddit-posts-comments-scraper"
+
+
+def fetch_reddit_via_actor(query: str, subreddit: str, time_filter: str = "year") -> list:
+    """
+    Optional fallback for when Reddit blocks the public JSON endpoint.
+    Runs only when APIFY_API_TOKEN is set. Returns rows shaped like Reddit's
+    listing children ({"data": {...}}) so parse_posts can read them unchanged.
+    The token is sent in the Authorization header, never in the URL.
+    """
+    if not APIFY_API_TOKEN:
+        return []
+    payload = {
+        "searchQuery": query,
+        "withinSubreddit": subreddit,
+        "sortBy": "top",
+        "timeFilter": time_filter,
+        "maxPosts": 25,
+        "includeComments": False,
+        "includeSubredditAnalytics": False,
+    }
+    url = f"https://api.apify.com/v2/acts/{REDDIT_ACTOR}/run-sync-get-dataset-items?timeout=120"
+    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), method="POST")
+    req.add_header("Content-Type", "application/json")
+    req.add_header("Authorization", f"Bearer {APIFY_API_TOKEN}")
+    try:
+        with urllib.request.urlopen(req, context=_ssl_ctx, timeout=150) as r:
+            items = json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        if not quiet:
+            print(f"  Reddit fallback HTTP {e.code}: r/{subreddit} {query!r}", file=sys.stderr)
+        return []
+    except Exception as e:
+        if not quiet:
+            print(f"  Reddit fallback error: {e} -- r/{subreddit} {query!r}", file=sys.stderr)
+        return []
+    if not isinstance(items, list):
+        return []
+
+    children = []
+    for item in items:
+        if not isinstance(item, dict) or item.get("type") not in (None, "post"):
+            continue
+        raw_id = str(item.get("id") or "")
+        post_id = raw_id[3:] if raw_id.startswith("t3_") else raw_id
+        if not post_id:
+            continue
+        link = item.get("url") or ""
+        permalink = urllib.parse.urlparse(link).path if link.startswith("http") else link
+        created_utc = 0
+        created_at = item.get("created_at") or ""
+        if created_at:
+            try:
+                created_utc = datetime.fromisoformat(created_at.replace("Z", "+00:00")).timestamp()
+            except ValueError:
+                created_utc = 0
+        children.append({"data": {
+            "id": post_id,
+            "title": item.get("title") or "",
+            "selftext": item.get("body") or "",
+            "score": item.get("score") or 0,
+            "num_comments": item.get("num_comments") or 0,
+            "created_utc": created_utc,
+            "permalink": permalink,
+            "subreddit": (item.get("subreddit") or subreddit).removeprefix("r/"),
+        }})
+    return children
+
+
 # ---------------------------------------------------------------------------
 # Reddit
 # ---------------------------------------------------------------------------
@@ -232,6 +302,10 @@ def search_reddit(queries: list, subreddits: list, time_filter: str = "year") ->
             if not quiet:
                 print(f"  Reddit r/{sub}: {query!r}", file=sys.stderr)
             data = fetch_json(url, headers={"User-Agent": "map-your-market/1.0"})
+            if data is None and APIFY_API_TOKEN:
+                if not quiet:
+                    print(f"  Reddit blocked, using Apify fallback: r/{sub} {query!r}", file=sys.stderr)
+                data = {"data": {"children": fetch_reddit_via_actor(query, sub, time_filter)}}
             posts = parse_posts(data)
             for p in posts:
                 p["matched_query"] = query

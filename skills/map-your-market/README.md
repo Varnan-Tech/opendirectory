@@ -70,7 +70,7 @@ Manus AI users can import a skill directly from its OpenDirectory skill page. Th
 
 - Accepts any combination of: product description, category keywords, competitor names
 - Auto-detects relevant subreddits from the category
-- Searches Reddit public JSON API for pain posts (top posts, last 12 months)
+- Searches Reddit public JSON API for pain posts (top posts, last 12 months). If Reddit blocks that endpoint and APIFY_API_TOKEN is set, the same searches run through an optional Apify fallback
 - Searches Hacker News Algolia API for stories and Ask HN threads
 - Searches GitHub Issues on competitor repos for high-reaction complaints
 - Scrapes G2 category pages for vendor count and top products
@@ -137,6 +137,7 @@ Run the skill every quarter. JSON snapshots in `docs/market-maps/` let you compa
 ## Cost Per Run
 
 - Reddit, HN, Google Trends: free, no auth
+- Optional Reddit fallback: if Reddit blocks the public JSON endpoint and APIFY_API_TOKEN is set, blocked searches are read through an Apify Actor, which charges per result
 - GitHub Issues: free with optional token
 - G2 scrape: free HTML fetch
 - AI analysis: uses the model already running the skill
