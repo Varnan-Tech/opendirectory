@@ -176,7 +176,7 @@ Script output fields per employer:
 - `postings`: all postings used in the score, newest first, each with `title`, `url`, `posted_at`, `first_seen_at`, `locations`, `remote`, `salary`, `source`
 - top level: `usage` (requests and job records spent), `stop_reason`, `stats`, `data_quality_flags`
 
-The script stops only when the API says there are no more results or when a cap is reached. It waits and retries on rate limits and brief outages, does not retry when the plan's allowance is used up, and keeps what it has collected if a later page fails. The key is sent in the `Authorization` header only and is never printed. Errors and limits are described in [The Jobs API docs](https://thejobsapi.com/docs/errors).
+The script stops only when the API says there are no more results or when a cap is reached. It waits and retries on rate limits and brief outages, does not retry when the plan's allowance is used up, and keeps what it has collected if a later page fails. The key is sent in the `Authorization` header only and is never printed. Errors and limits are described in The [Jobs API](https://thejobsapi.com/docs/errors) documentation.
 
 ## Tests
 
