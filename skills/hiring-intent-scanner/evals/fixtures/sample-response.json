@@ -1,0 +1,255 @@
+{
+  "_comment": "Invented employers and postings for offline runs and tests. Shaped like GET /v1/jobs of The Jobs API (https://thejobsapi.com/docs/jobs). The second page is empty with a cursor still set, the third repeats one job and holds one record with no title.",
+  "pages": [
+    {
+      "jobs": [
+        {
+          "id": 9001,
+          "title": "Head of Developer Relations",
+          "organization": "Northwind Robotics",
+          "url": "https://careers.northwind-robotics.example/jobs/9001",
+          "apply_url": null,
+          "source": "greenhouse",
+          "source_type": "ats",
+          "board": "northwind-robotics",
+          "status": "active",
+          "posted_at": "2026-12-20T15:00:00.000Z",
+          "first_seen_at": "2026-12-20T18:10:00.000Z",
+          "updated_at": "2026-12-20T18:10:00.000Z",
+          "locations": [
+            {
+              "label": "Austin, TX",
+              "city": "Austin",
+              "state": "TX",
+              "country": "US"
+            }
+          ],
+          "remote": false,
+          "work_arrangement": "onsite",
+          "employment_types": [
+            "FULL_TIME"
+          ],
+          "salary": {
+            "min": 180000,
+            "max": 210000,
+            "currency": "USD",
+            "period": "YEAR",
+            "source": "employer"
+          }
+        },
+        {
+          "id": 9002,
+          "title": "Senior Growth Engineer",
+          "organization": "Northwind Robotics",
+          "url": "https://careers.northwind-robotics.example/jobs/9002",
+          "apply_url": null,
+          "source": "greenhouse",
+          "source_type": "ats",
+          "board": "northwind-robotics",
+          "status": "active",
+          "posted_at": "2026-12-18T09:00:00.000Z",
+          "first_seen_at": "2026-12-18T11:30:00.000Z",
+          "updated_at": "2026-12-18T11:30:00.000Z",
+          "locations": [
+            {
+              "label": "Austin, TX",
+              "city": "Austin",
+              "state": "TX",
+              "country": "US"
+            }
+          ],
+          "remote": false,
+          "work_arrangement": "hybrid",
+          "employment_types": [
+            "FULL_TIME"
+          ],
+          "salary": null
+        },
+        {
+          "id": 9003,
+          "title": "RevOps Manager",
+          "organization": "Harborline Payments",
+          "url": "https://careers.harborline-payments.example/jobs/9003",
+          "apply_url": null,
+          "source": "lever",
+          "source_type": "ats",
+          "board": "harborline-payments",
+          "status": "active",
+          "posted_at": "2026-12-10T12:00:00.000Z",
+          "first_seen_at": "2026-12-10T14:00:00.000Z",
+          "updated_at": "2026-12-10T14:00:00.000Z",
+          "locations": [
+            {
+              "label": "New York, NY",
+              "city": "New York",
+              "state": "NY",
+              "country": "US"
+            }
+          ],
+          "remote": true,
+          "work_arrangement": "remote",
+          "employment_types": [
+            "FULL_TIME"
+          ],
+          "salary": null
+        },
+        {
+          "id": 9004,
+          "title": "Growth Engineer",
+          "organization": "Quillfeather Labs",
+          "url": "https://careers.quillfeather-labs.example/jobs/9004",
+          "apply_url": null,
+          "source": "ashby",
+          "source_type": "ats",
+          "board": "quillfeather-labs",
+          "status": "active",
+          "posted_at": "2026-11-28T08:00:00.000Z",
+          "first_seen_at": "2026-11-28T10:00:00.000Z",
+          "updated_at": "2026-11-28T10:00:00.000Z",
+          "locations": [
+            {
+              "label": "Denver, CO",
+              "city": "Denver",
+              "state": "CO",
+              "country": "US"
+            }
+          ],
+          "remote": false,
+          "work_arrangement": "onsite",
+          "employment_types": [
+            "FULL_TIME"
+          ],
+          "salary": {
+            "min": 55,
+            "max": 70,
+            "currency": "USD",
+            "period": "HOUR",
+            "source": "employer"
+          }
+        }
+      ],
+      "next_cursor": "c2"
+    },
+    {
+      "jobs": [],
+      "next_cursor": "c3"
+    },
+    {
+      "jobs": [
+        {
+          "id": 9002,
+          "title": "Senior Growth Engineer",
+          "organization": "Northwind Robotics",
+          "url": "https://careers.northwind-robotics.example/jobs/9002",
+          "apply_url": null,
+          "source": "greenhouse",
+          "source_type": "ats",
+          "board": "northwind-robotics",
+          "status": "active",
+          "posted_at": "2026-12-18T09:00:00.000Z",
+          "first_seen_at": "2026-12-18T11:30:00.000Z",
+          "updated_at": "2026-12-18T11:30:00.000Z",
+          "locations": [
+            {
+              "label": "Austin, TX",
+              "city": "Austin",
+              "state": "TX",
+              "country": "US"
+            }
+          ],
+          "remote": false,
+          "work_arrangement": "hybrid",
+          "employment_types": [
+            "FULL_TIME"
+          ],
+          "salary": null
+        },
+        {
+          "id": 9005,
+          "title": "Growth Engineer",
+          "organization": "Harborline Payments",
+          "url": "https://careers.harborline-payments.example/jobs/9005",
+          "apply_url": null,
+          "source": "lever",
+          "source_type": "ats",
+          "board": "harborline-payments",
+          "status": "active",
+          "posted_at": "2026-12-21T13:00:00.000Z",
+          "first_seen_at": "2026-12-21T16:00:00.000Z",
+          "updated_at": "2026-12-21T16:00:00.000Z",
+          "locations": [
+            {
+              "label": "New York, NY",
+              "city": "New York",
+              "state": "NY",
+              "country": "US"
+            }
+          ],
+          "remote": true,
+          "work_arrangement": "remote",
+          "employment_types": [
+            "FULL_TIME"
+          ],
+          "salary": null
+        },
+        {
+          "id": 9006,
+          "title": "",
+          "organization": "Harborline Payments",
+          "url": "https://careers.harborline-payments.example/jobs/9006",
+          "apply_url": null,
+          "source": "greenhouse",
+          "source_type": "ats",
+          "board": "harborline-payments",
+          "status": "active",
+          "posted_at": null,
+          "first_seen_at": "2026-12-19T10:00:00.000Z",
+          "updated_at": "2026-12-19T10:00:00.000Z",
+          "locations": [
+            {
+              "label": "New York, NY",
+              "city": "New York",
+              "state": "NY",
+              "country": "US"
+            }
+          ],
+          "remote": false,
+          "work_arrangement": "onsite",
+          "employment_types": [
+            "FULL_TIME"
+          ],
+          "salary": null
+        },
+        {
+          "id": 9007,
+          "title": "Head of Developer Relations (EMEA expansion)",
+          "organization": "Tidewater Analytics",
+          "url": "https://careers.tidewater-analytics.example/jobs/9007",
+          "apply_url": null,
+          "source": "workday",
+          "source_type": "ats",
+          "board": "tidewater-analytics",
+          "status": "active",
+          "posted_at": null,
+          "first_seen_at": "2026-12-01T07:00:00.000Z",
+          "updated_at": "2026-12-01T07:00:00.000Z",
+          "locations": [
+            {
+              "label": "Boston, MA",
+              "city": "Boston",
+              "state": "MA",
+              "country": "US"
+            }
+          ],
+          "remote": false,
+          "work_arrangement": "onsite",
+          "employment_types": [
+            "FULL_TIME"
+          ],
+          "salary": null
+        }
+      ],
+      "next_cursor": null
+    }
+  ]
+}
