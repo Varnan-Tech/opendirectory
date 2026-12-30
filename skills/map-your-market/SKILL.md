@@ -31,9 +31,10 @@ Take a product description, category keywords, or competitor names. Search Reddi
 ```bash
 echo "GITHUB_TOKEN: ${GITHUB_TOKEN:-not set -- GitHub Issues search runs at 60 req/hr unauthenticated}"
 echo "No other API keys required."
+if [ -n "${APIFY_API_TOKEN}" ]; then echo "APIFY_API_TOKEN: set"; else echo "APIFY_API_TOKEN: not set"; fi
 echo ""
 echo "Data sources this run will use:"
-echo "  Reddit public JSON  (no auth, 10 req/min)"
+echo "  Reddit public JSON  (no auth, 10 req/min; Apify fallback if blocked and APIFY_API_TOKEN is set)"
 echo "  HN Algolia API      (no auth, free)"
 echo "  GitHub Issues API   (${GITHUB_TOKEN:+authenticated, }60-5000 req/hr)"
 echo "  G2 category scrape  (no auth, HTML parse)"

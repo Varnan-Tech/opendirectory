@@ -135,10 +135,11 @@ Run the skill every quarter. JSON snapshots in `docs/channel-map/` let you track
 ## Cost Per Run
 
 - Reddit, HN: free, no auth
+- Optional Reddit fallback: if Reddit blocks the public JSON endpoint and APIFY_API_TOKEN is set, blocked searches are read through an Apify Actor, which charges per result
 - DuckDuckGo: free, no auth
 - GitHub: free with optional token
 - AI analysis: uses the model running the skill
-- Total: free
+- Total: free unless the optional Apify fallback is enabled, in which case it is paid per result
 
 ## Standalone Script
 
