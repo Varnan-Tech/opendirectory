@@ -139,7 +139,7 @@ Run the skill every quarter. JSON snapshots in `docs/channel-map/` let you track
 - DuckDuckGo: free, no auth
 - GitHub: free with optional token
 - AI analysis: uses the model running the skill
-- Total: free
+- Total: free unless the optional Apify fallback is enabled, in which case it is paid per result
 
 ## Standalone Script
 

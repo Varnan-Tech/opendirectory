@@ -193,7 +193,7 @@ def fetch_reddit_via_actor(query: str, subreddit: str, time_filter: str = "year"
     req.add_header("Content-Type", "application/json")
     req.add_header("Authorization", f"Bearer {APIFY_API_TOKEN}")
     try:
-        with urllib.request.urlopen(req, context=_ssl_ctx, timeout=150) as r:
+        with urllib.request.urlopen(req, context=ssl.create_default_context(), timeout=150) as r:
             items = json.loads(r.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         if not quiet:
